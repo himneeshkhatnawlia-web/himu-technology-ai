@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIMU TECHNOLOGY OF AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:white;
+}
+header{
+ text-align:center;
+ padding:25px 10px;
+ background:#111b30;
+ border-bottom:1px solid #263858;
+}
+header h1{
+ color:#65aaff;
+ font-size:27px;
+ margin:5px;
+}
+header p{color:#aab8ce}
+#chat{
+ height:calc(100vh - 180px);
+ overflow-y:auto;
+ padding:18px;
+ display:flex;
+ flex-direction:column;
+ gap:15px;
+}
+.welcome{
+ text-align:center;
+ margin:auto;
+ color:#aab8ce;
+ line-height:1.7;
+}
+.welcome h2{color:white}
+.message{
+ max-width:85%;
+ padding:14px;
+ border-radius:15px;
+ line-height:1.5;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.user{
+ align-self:flex-end;
+ background:#174477;
+}
+.ai{
+ align-self:flex-start;
+ background:#172238;
+}
+.name{
+ display:block;
+ color:#70b4ff;
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:7px;
+}
+form{
+ display:flex;
+ gap:8px;
+ padding:12px;
+ background:#111b30;
+}
+textarea{
+ flex:1;
+ resize:none;
+ border:1px solid #344765;
+ border-radius:12px;
+ background:#080d19;
+ color:white;
+ padding:14px;
+ font-size:16px;
+ outline:none;
+}
+button{
+ background:#459aff;
+ border:0;
+ border-radius:12px;
+ padding:12px 20px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>HIMU TECHNOLOGY OF AI</h1>
+<p>Your Personal AI Assistant</p>
+</header>
+
+<div id="chat">
+<div class="welcome" id="welcome">
+<h2>WELCOME TO HIMU TECHNOLOGY OF AI</h2>
+Ask me anything! I am ready to help you.
+</div>
+</div>
+
+<form id="form">
+<textarea id="question"
+placeholder="Ask HIMU TECHNOLOGY anything..."
+rows="1" required></textarea>
+<button id="send">SEND</button>
+</form>
+
+<script>
+const chat=document.getElementById("chat");
+const form=document.getElementById("form");
+const question=document.getElementById("question");
+const send=document.getElementById("send");
+
+function addMessage(name,text,type){
+ document.getElementById("welcome")?.remove();
+
+ const box=document.createElement("div");
+ box.className="message "+type;
+
+ const title=document.createElement("span");
+ title.className="name";
+ title.textContent=name;
+
+ const content=document.createElement("div");
+ content.textContent=text;
+
+ box.append(title,content);
+ chat.appendChild(box);
+ chat.scrollTop=chat.scrollHeight;
+
+ return content;
+}
+
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const message=question.value.trim();
+ if(!message)return;
+
+ addMessage("YOU",message,"user");
+ question.value="";
+ send.disabled=true;
+
+ const answer=addMessage(
+ "HIMU TECHNOLOGY",
+ "Thinking...",
+ "ai"
+ );
+
+ try{
+  const response=await fetch("/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:message})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"Server error");
+  }
+
+  answer.textContent=data.reply;
+
+ }catch(error){
+  answer.textContent=
+  "AI connection failed. Please try again.";
+ }
+
+ send.disabled=false;
+ question.focus();
+});
+</script>
+
+</body>
+</html>
