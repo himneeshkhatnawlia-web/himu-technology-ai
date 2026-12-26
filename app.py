@@ -4,11 +4,11 @@ import logging
 import sqlite3
 import uuid
 
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from groq import Groq
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="static")
 CORS(app)
 
 logging.basicConfig(level=logging.INFO)
@@ -16,12 +16,24 @@ logging.basicConfig(level=logging.INFO)
 api_key = os.environ.get("GROQ_API_KEY")
 client = Groq(api_key=api_key) if api_key else None
 
-DB_PATH = os.environ.get("DATABASE_PATH", "chat_history.db")
+# Database location
+DB_PATH = os.environ.get(
+    "DATABASE_PATH",
+    os.path.join(app.root_path, "chat_history.db")
+)
+
+db_directory = os.path.dirname(os.path.abspath(DB_PATH))
+os.makedirs(db_directory, exist_ok=True)
 
 
-# DATABASE SETUP
+def get_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
 def init_db():
-    with sqlite3.connect(DB_PATH) as conn:
+    with get_db() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS chat_history (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -31,17 +43,23 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+        conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_session
+            ON chat_history(session_id)
+        """)
         conn.commit()
 
 
 init_db()
 
 
+# WEBSITE HOME
 @app.route("/", methods=["GET"])
 def home():
-    return render_template("index.html")
+    return send_from_directory("static", "index.html")
 
 
+# HEALTH CHECK
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({
@@ -52,16 +70,15 @@ def health():
     })
 
 
-# CHAT HISTORY
+# LOAD ONE CONVERSATION
 @app.route("/history", methods=["GET"])
 def get_history():
     session_id = request.args.get("session_id", "").strip()
 
-    if not session_id:
-        return jsonify({"error": "Session ID required."}), 400
+    if not session_id or len(session_id) > 100:
+        return jsonify({"error": "Invalid session ID."}), 400
 
-    with sqlite3.connect(DB_PATH) as conn:
-        conn.row_factory = sqlite3.Row
+    with get_db() as conn:
         rows = conn.execute("""
             SELECT role, content, created_at
             FROM chat_history
@@ -74,15 +91,16 @@ def get_history():
     })
 
 
+# DELETE ONE CONVERSATION
 @app.route("/history/clear", methods=["POST"])
 def clear_history():
     data = request.get_json(silent=True) or {}
     session_id = str(data.get("session_id", "")).strip()
 
-    if not session_id:
-        return jsonify({"error": "Session ID required."}), 400
+    if not session_id or len(session_id) > 100:
+        return jsonify({"error": "Invalid session ID."}), 400
 
-    with sqlite3.connect(DB_PATH) as conn:
+    with get_db() as conn:
         conn.execute(
             "DELETE FROM chat_history WHERE session_id = ?",
             (session_id,)
@@ -115,8 +133,10 @@ def chat():
             "error": "Message is too long."
         }), 400
 
-    if not session_id:
-        session_id = str(uuid.uuid4())
+    if not session_id or len(session_id) > 100:
+        return jsonify({
+            "error": "Invalid session ID."
+        }), 400
 
     try:
         response = client.chat.completions.create(
@@ -140,10 +160,9 @@ def chat():
             max_tokens=1024
         )
 
-        reply = response.choices[0].message.content
+        reply = response.choices[0].message.content or ""
 
-        # SAVE CHAT
-        with sqlite3.connect(DB_PATH) as conn:
+        with get_db() as conn:
             conn.executemany("""
                 INSERT INTO chat_history
                 (session_id, role, content)
