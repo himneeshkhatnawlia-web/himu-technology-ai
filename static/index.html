@@ -4,59 +4,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIMU TECHNOLOGY OF AI</title>
+<title>ULTIMATE HIM TECHNOLOGY OF AI</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#080d19;
  color:white;
+ height:100vh;
+ overflow:hidden;
 }
+
+button{
+ border:0;
+ cursor:pointer;
+ font-weight:bold;
+ color:white;
+}
+
+#app{
+ display:flex;
+ height:100vh;
+}
+
+/* SIDEBAR */
+
+#sidebar{
+ width:270px;
+ min-width:270px;
+ background:#0d1628;
+ border-right:1px solid #263858;
+ display:flex;
+ flex-direction:column;
+ padding:14px;
+ transition:transform .25s ease;
+ z-index:10;
+}
+
+.brand{
+ color:#65aaff;
+ font-size:19px;
+ font-weight:bold;
+ padding:12px 5px 20px;
+}
+
+#newChat{
+ background:#174477;
+ border:1px solid #3478bd;
+ padding:13px;
+ border-radius:10px;
+ margin-bottom:15px;
+}
+
+#newChat:hover{background:#205a91}
+
+.history-heading{
+ color:#8fa6c5;
+ font-size:12px;
+ font-weight:bold;
+ margin:12px 5px;
+}
+
+#historyList{
+ overflow-y:auto;
+ flex:1;
+}
+
+.history-item{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:11px;
+ border-radius:9px;
+ cursor:pointer;
+ color:#d8e4f5;
+ margin-bottom:5px;
+ font-size:13px;
+}
+
+.history-item:hover,
+.history-item.active{
+ background:#1a2b46;
+}
+
+.history-title{
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ flex:1;
+}
+
+.delete-chat{
+ background:transparent;
+ color:#ff8888;
+ padding:5px;
+ font-size:16px;
+}
+
+.sidebar-footer{
+ color:#7186a5;
+ font-size:11px;
+ padding:12px 5px 3px;
+}
+
+/* MAIN */
+
+#main{
+ flex:1;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+}
+
 header{
  text-align:center;
- padding:25px 10px;
+ padding:17px 10px;
  background:#111b30;
  border-bottom:1px solid #263858;
+ position:relative;
 }
+
 header h1{
  color:#65aaff;
- font-size:27px;
+ font-size:23px;
  margin:5px;
 }
-header p{color:#aab8ce}
+
+header p{
+ color:#aab8ce;
+ margin:5px;
+ font-size:13px;
+}
+
+#menuBtn{
+ display:none;
+ position:absolute;
+ left:12px;
+ top:20px;
+ background:#1b2d49;
+ padding:9px 12px;
+ border-radius:8px;
+}
+
+/* CHAT */
+
 #chat{
- height:calc(100vh - 180px);
+ flex:1;
  overflow-y:auto;
- padding:18px;
+ padding:22px;
  display:flex;
  flex-direction:column;
  gap:15px;
 }
+
 .welcome{
  text-align:center;
  margin:auto;
  color:#aab8ce;
  line-height:1.7;
+ padding:20px;
 }
-.welcome h2{color:white}
+
+.welcome h2{
+ color:white;
+ font-size:23px;
+}
+
 .message{
  max-width:85%;
  padding:14px;
  border-radius:15px;
- line-height:1.5;
+ line-height:1.6;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
+
 .user{
  align-self:flex-end;
  background:#174477;
 }
+
 .ai{
  align-self:flex-start;
  background:#172238;
 }
+
 .name{
  display:block;
  color:#70b4ff;
@@ -64,15 +199,41 @@ header p{color:#aab8ce}
  font-weight:bold;
  margin-bottom:7px;
 }
-form{
+
+.message-tools{
+ display:flex;
+ gap:7px;
+ margin-top:9px;
+}
+
+.message-tools button{
+ background:#263b59;
+ padding:6px 10px;
+ border-radius:7px;
+ font-size:11px;
+}
+
+/* INPUT */
+
+#bottom{
+ background:#111b30;
+ border-top:1px solid #263858;
+ padding:12px;
+}
+
+#form{
  display:flex;
  gap:8px;
- padding:12px;
- background:#111b30;
+ align-items:flex-end;
+ max-width:1000px;
+ margin:auto;
 }
+
 textarea{
  flex:1;
+ min-width:0;
  resize:none;
+ max-height:130px;
  border:1px solid #344765;
  border-radius:12px;
  background:#080d19;
@@ -80,105 +241,741 @@ textarea{
  padding:14px;
  font-size:16px;
  outline:none;
+ font-family:Arial,sans-serif;
 }
-button{
+
+textarea:focus{
+ border-color:#459aff;
+}
+
+.action-btn{
+ background:#263b59;
+ padding:13px;
+ border-radius:10px;
+ font-size:17px;
+}
+
+#send{
  background:#459aff;
- border:0;
- border-radius:12px;
- padding:12px 20px;
- font-weight:bold;
- cursor:pointer;
+ padding:14px 19px;
+ border-radius:10px;
 }
-button:disabled{opacity:.5}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.extra-actions{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ margin-top:10px;
+ flex-wrap:wrap;
+}
+
+.extra-actions button{
+ background:#172942;
+ border:1px solid #344765;
+ border-radius:8px;
+ padding:8px 12px;
+ font-size:12px;
+}
+
+#status{
+ text-align:center;
+ color:#8fa6c5;
+ font-size:11px;
+ padding-top:7px;
+}
+
+/* MOBILE */
+
+#overlay{
+ display:none;
+}
+
+@media(max-width:700px){
+
+ #sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  transform:translateX(-100%);
+  width:270px;
+ }
+
+ #sidebar.open{
+  transform:translateX(0);
+ }
+
+ #overlay.show{
+  display:block;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:5;
+ }
+
+ #menuBtn{display:block}
+
+ header h1{
+  font-size:17px;
+  margin-left:35px;
+ }
+
+ header p{font-size:11px}
+
+ #chat{padding:14px}
+
+ .message{max-width:94%}
+
+ #bottom{padding:9px}
+
+ #form{gap:5px}
+
+ #send{padding:13px 14px}
+
+ .action-btn{padding:12px 10px}
+
+ textarea{font-size:16px}
+}
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>HIMU TECHNOLOGY OF AI</h1>
-<p>Your Personal AI Assistant</p>
-</header>
+<div id="app">
 
-<div id="chat">
-<div class="welcome" id="welcome">
-<h2>WELCOME TO HIMU TECHNOLOGY OF AI</h2>
-Ask me anything! I am ready to help you.
-</div>
-</div>
+ <aside id="sidebar">
 
-<form id="form">
-<textarea id="question"
-placeholder="Ask HIMU TECHNOLOGY anything..."
-rows="1" required></textarea>
-<button id="send">SEND</button>
-</form>
+  <div class="brand">ULTIMATE HIM AI</div>
+
+  <button id="newChat">＋ New Chat</button>
+
+  <div class="history-heading">CHAT HISTORY</div>
+
+  <div id="historyList"></div>
+
+  <div class="sidebar-footer">
+   Your Personal AI Assistant
+  </div>
+
+ </aside>
+
+ <div id="overlay"></div>
+
+ <main id="main">
+
+  <header>
+   <button id="menuBtn">☰</button>
+   <h1>ULTIMATE HIM TECHNOLOGY OF AI</h1>
+   <p>Your Personal AI Assistant</p>
+  </header>
+
+  <div id="chat">
+
+   <div class="welcome" id="welcome">
+    <h2>WELCOME TO ULTIMATE HIM TECHNOLOGY OF AI</h2>
+    Ask me anything! I am ready to help you.
+   </div>
+
+  </div>
+
+  <div id="bottom">
+
+   <form id="form">
+
+    <textarea
+     id="question"
+     placeholder="Ask ULTIMATE HIM TECHNOLOGY anything..."
+     rows="1"
+     required
+    ></textarea>
+
+    <button
+     type="button"
+     class="action-btn"
+     id="micBtn"
+     title="Voice input"
+    >🎤</button>
+
+    <button id="send" type="submit">SEND</button>
+
+   </form>
+
+   <div class="extra-actions">
+
+    <button type="button" id="newChatBottom">
+     ＋ New Chat
+    </button>
+
+    <button type="button" id="clearBtn">
+     🗑 Clear Chat
+    </button>
+
+    <button type="button" id="speakBtn">
+     🔊 Voice Assistant
+    </button>
+
+    <button type="button" id="imageBtn">
+     🖼 Image Generator
+    </button>
+
+   </div>
+
+   <div id="status">AI Assistant Ready</div>
+
+  </div>
+
+ </main>
+
+</div>
 
 <script>
-const chat=document.getElementById("chat");
-const form=document.getElementById("form");
-const question=document.getElementById("question");
-const send=document.getElementById("send");
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const question = document.getElementById("question");
+const send = document.getElementById("send");
+const historyList = document.getElementById("historyList");
+const statusText = document.getElementById("status");
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+let sessionId = getSessionId();
+let isLoading = false;
+let lastAIReply = "";
+
+/* SESSION ID */
+
+function makeSessionId(){
+ return "chat_" + Date.now() + "_" +
+ Math.random().toString(36).slice(2,12);
+}
+
+function getSessionId(){
+ try{
+  let id = localStorage.getItem("ultimate_him_session");
+
+  if(!id){
+   id = makeSessionId();
+   localStorage.setItem("ultimate_him_session",id);
+  }
+
+  return id;
+ }catch(error){
+  return makeSessionId();
+ }
+}
+
+function saveSessionId(){
+ try{
+  localStorage.setItem("ultimate_him_session",sessionId);
+ }catch(error){}
+}
+
+/* CHAT DISPLAY */
+
+function showWelcome(){
+ chat.innerHTML = "";
+
+ const welcome = document.createElement("div");
+ welcome.className = "welcome";
+
+ const heading = document.createElement("h2");
+ heading.textContent =
+ "WELCOME TO ULTIMATE HIM TECHNOLOGY OF AI";
+
+ const description = document.createElement("div");
+ description.textContent =
+ "Ask me anything! I am ready to help you.";
+
+ welcome.append(heading,description);
+ chat.appendChild(welcome);
+}
 
 function addMessage(name,text,type){
- document.getElementById("welcome")?.remove();
 
- const box=document.createElement("div");
- box.className="message "+type;
+ chat.querySelector(".welcome")?.remove();
 
- const title=document.createElement("span");
- title.className="name";
- title.textContent=name;
+ const box = document.createElement("div");
+ box.className = "message " + type;
 
- const content=document.createElement("div");
- content.textContent=text;
+ const title = document.createElement("span");
+ title.className = "name";
+ title.textContent = name;
+
+ const content = document.createElement("div");
+ content.textContent = text;
 
  box.append(title,content);
+
+ if(type === "ai"){
+  const tools = document.createElement("div");
+  tools.className = "message-tools";
+
+  const copy = document.createElement("button");
+  copy.textContent = "Copy";
+
+  copy.onclick = async ()=>{
+   try{
+    await navigator.clipboard.writeText(content.textContent);
+    statusText.textContent = "Copied!";
+   }catch(error){
+    statusText.textContent = "Copy not supported.";
+   }
+  };
+
+  const speak = document.createElement("button");
+  speak.textContent = "🔊 Listen";
+
+  speak.onclick = ()=>{
+   speakText(content.textContent);
+  };
+
+  tools.append(copy,speak);
+  box.appendChild(tools);
+ }
+
  chat.appendChild(box);
- chat.scrollTop=chat.scrollHeight;
+ chat.scrollTop = chat.scrollHeight;
 
  return content;
 }
 
-form.addEventListener("submit",async function(e){
- e.preventDefault();
+/* LOAD ONE CHAT */
 
- const message=question.value.trim();
- if(!message)return;
+async function loadChat(id){
 
- addMessage("YOU",message,"user");
- question.value="";
- send.disabled=true;
+ sessionId = id;
+ saveSessionId();
 
- const answer=addMessage(
- "HIMU TECHNOLOGY",
- "Thinking...",
- "ai"
- );
+ showWelcome();
+ lastAIReply = "";
+
+ statusText.textContent = "Loading chat...";
 
  try{
-  const response=await fetch("/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:message})
-  });
 
-  const data=await response.json();
+  const response = await fetch(
+   "/history?session_id=" + encodeURIComponent(id)
+  );
+
+  const data = await response.json();
 
   if(!response.ok){
-   throw new Error(data.error||"Server error");
+   throw new Error(data.error || "Could not load chat");
   }
 
-  answer.textContent=data.reply;
+  if(data.messages && data.messages.length){
+
+   chat.innerHTML = "";
+
+   data.messages.forEach(item=>{
+
+    if(item.role === "user"){
+     addMessage("YOU",item.content,"user");
+    }else{
+     addMessage(
+      "ULTIMATE HIM TECHNOLOGY",
+      item.content,
+      "ai"
+     );
+
+     lastAIReply = item.content;
+    }
+
+   });
+
+  }
+
+  statusText.textContent = "AI Assistant Ready";
+
+  updateActiveHistory();
 
  }catch(error){
-  answer.textContent=
-  "AI connection failed. Please try again.";
+
+  console.error(error);
+  statusText.textContent = "Could not load chat history.";
+
  }
 
- send.disabled=false;
- question.focus();
+}
+
+/* LOAD HISTORY LIST */
+
+async function loadHistoryList(){
+
+ historyList.innerHTML = "";
+
+ try{
+
+  const response = await fetch("/history/list");
+  const data = await response.json();
+
+  if(!response.ok) throw new Error("History unavailable");
+
+  const chats = data.chats || [];
+
+  if(chats.length === 0){
+
+   const empty = document.createElement("div");
+   empty.style.color = "#7186a5";
+   empty.style.fontSize = "12px";
+   empty.style.padding = "10px";
+   empty.textContent = "No previous chats";
+
+   historyList.appendChild(empty);
+   return;
+  }
+
+  chats.forEach(item=>{
+
+   const row = document.createElement("div");
+   row.className = "history-item";
+
+   if(item.session_id === sessionId){
+    row.classList.add("active");
+   }
+
+   const title = document.createElement("span");
+   title.className = "history-title";
+   title.textContent = item.title || "New Chat";
+
+   title.onclick = ()=>{
+    loadChat(item.session_id);
+    closeSidebar();
+   };
+
+   const deleteBtn = document.createElement("button");
+   deleteBtn.className = "delete-chat";
+   deleteBtn.textContent = "×";
+   deleteBtn.title = "Delete chat";
+
+   deleteBtn.onclick = async (event)=>{
+    event.stopPropagation();
+    await deleteChat(item.session_id);
+   };
+
+   row.append(title,deleteBtn);
+
+   row.onclick = ()=>{
+    loadChat(item.session_id);
+    closeSidebar();
+   };
+
+   historyList.appendChild(row);
+
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  const empty = document.createElement("div");
+  empty.style.color = "#ff9999";
+  empty.style.fontSize = "12px";
+  empty.style.padding = "10px";
+  empty.textContent = "History unavailable";
+
+  historyList.appendChild(empty);
+ }
+
+}
+
+function updateActiveHistory(){
+ loadHistoryList();
+}
+
+/* NEW CHAT */
+
+function newChat(){
+
+ if(isLoading) return;
+
+ sessionId = makeSessionId();
+ saveSessionId();
+
+ lastAIReply = "";
+
+ showWelcome();
+ loadHistoryList();
+
+ question.value = "";
+ statusText.textContent = "New chat started.";
+
+ closeSidebar();
+}
+
+document.getElementById("newChat").onclick = newChat;
+document.getElementById("newChatBottom").onclick = newChat;
+
+/* DELETE CHAT */
+
+async function deleteChat(id){
+
+ const confirmed = confirm("Delete this conversation?");
+
+ if(!confirmed) return;
+
+ try{
+
+  const response = await fetch("/history/clear",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    session_id:id
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "Delete failed");
+  }
+
+  if(id === sessionId){
+   newChat();
+  }
+
+  await loadHistoryList();
+
+  statusText.textContent = "Chat deleted.";
+
+ }catch(error){
+
+  statusText.textContent = "Could not delete chat.";
+
+ }
+
+}
+
+document.getElementById("clearBtn").onclick = async ()=>{
+
+ if(isLoading) return;
+
+ await deleteChat(sessionId);
+
+};
+
+/* SEND MESSAGE */
+
+form.addEventListener("submit",async function(event){
+
+ event.preventDefault();
+
+ const message = question.value.trim();
+
+ if(!message || isLoading) return;
+
+ isLoading = true;
+ send.disabled = true;
+ question.disabled = true;
+
+ addMessage("YOU",message,"user");
+
+ question.value = "";
+ question.style.height = "auto";
+
+ const answer = addMessage(
+  "ULTIMATE HIM TECHNOLOGY",
+  "Thinking...",
+  "ai"
+ );
+
+ statusText.textContent = "AI is thinking...";
+
+ try{
+
+  const response = await fetch("/chat",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    message:message,
+    session_id:sessionId
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "Server error");
+  }
+
+  answer.textContent = data.reply || "No response received.";
+
+  lastAIReply = answer.textContent;
+
+  statusText.textContent = "AI Assistant Ready";
+
+  await loadHistoryList();
+
+ }catch(error){
+
+  answer.textContent =
+   "AI connection failed: " + error.message;
+
+  statusText.textContent = "AI connection error.";
+
+ }finally{
+
+  isLoading = false;
+  send.disabled = false;
+  question.disabled = false;
+  question.focus();
+
+ }
+
 });
+
+/* TEXTAREA AUTO HEIGHT */
+
+question.addEventListener("input",()=>{
+
+ question.style.height = "auto";
+
+ question.style.height =
+ Math.min(question.scrollHeight,130) + "px";
+
+});
+
+/* VOICE INPUT */
+
+const SpeechRecognition =
+ window.SpeechRecognition ||
+ window.webkitSpeechRecognition;
+
+let recognition = null;
+let listening = false;
+
+if(SpeechRecognition){
+
+ recognition = new SpeechRecognition();
+ recognition.lang = "hi-IN";
+ recognition.continuous = false;
+ recognition.interimResults = false;
+
+ recognition.onstart = ()=>{
+  listening = true;
+  statusText.textContent = "Listening...";
+  document.getElementById("micBtn").textContent = "🔴";
+ };
+
+ recognition.onresult = (event)=>{
+
+  const transcript =
+   event.results[0][0].transcript;
+
+  question.value = transcript;
+  question.dispatchEvent(new Event("input"));
+
+  statusText.textContent = "Voice captured. Press SEND.";
+
+ };
+
+ recognition.onerror = ()=>{
+  statusText.textContent = "Voice input error.";
+ };
+
+ recognition.onend = ()=>{
+  listening = false;
+  document.getElementById("micBtn").textContent = "🎤";
+ };
+
+}else{
+
+ document.getElementById("micBtn").disabled = true;
+ document.getElementById("micBtn").title =
+ "Voice input is not supported in this browser.";
+
+}
+
+document.getElementById("micBtn").onclick = ()=>{
+
+ if(!recognition){
+  alert("Voice input is not supported in this browser.");
+  return;
+ }
+
+ if(listening){
+  recognition.stop();
+ }else{
+  recognition.start();
+ }
+
+};
+
+/* VOICE OUTPUT */
+
+function speakText(text){
+
+ if(!("speechSynthesis" in window)){
+  alert("Voice output is not supported in this browser.");
+  return;
+ }
+
+ window.speechSynthesis.cancel();
+
+ const speech = new SpeechSynthesisUtterance(text);
+
+ speech.lang = /[\u0900-\u097F]/.test(text)
+  ? "hi-IN"
+  : "en-US";
+
+ speech.rate = 1;
+ speech.pitch = 1;
+
+ window.speechSynthesis.speak(speech);
+
+}
+
+document.getElementById("speakBtn").onclick = ()=>{
+
+ if(!lastAIReply){
+  statusText.textContent = "No AI reply to read yet.";
+  return;
+ }
+
+ speakText(lastAIReply);
+
+};
+
+/* IMAGE GENERATOR */
+
+document.getElementById("imageBtn").onclick = ()=>{
+
+ alert(
+  "Image Generator needs an image-generation API. " +
+  "It is not connected yet."
+ );
+
+};
+
+/* MOBILE SIDEBAR */
+
+function closeSidebar(){
+ sidebar.classList.remove("open");
+ overlay.classList.remove("show");
+}
+
+document.getElementById("menuBtn").onclick = ()=>{
+ sidebar.classList.add("open");
+ overlay.classList.add("show");
+};
+
+overlay.onclick = closeSidebar;
+
+/* START */
+
+loadHistoryList();
+loadChat(sessionId);
+
 </script>
 
 </body>
